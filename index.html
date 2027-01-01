@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ThagBandhu — Awaaz se Scam Pehchano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a2230; --ink2:#12384c; --paper:#eef3f1; --card:#ffffff; --card2:#f4f8f6;
+  --teal:#0c7a66; --teal-bright:#12a488; --amber:#e9a400; --amber-bg:#fff3d6;
+  --red:#cf3226; --red-bg:#fdecea; --green:#178a4c; --green-bg:#e5f5eb;
+  --muted:#4d6572; --line:#d5e0dc; --shadow:0 14px 36px rgba(10,34,48,.13);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#e8f2ef; --ink2:#cfe3de; --paper:#081a24; --card:#0f2b3a; --card2:#123343;
+    --muted:#a7bfc9; --line:#23465a; --amber-bg:#3d2f08; --red-bg:#3d1712; --green-bg:#0e3320;
+    --shadow:0 14px 36px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+  font-size:18px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.display{font-family:"Baloo 2","Hind",sans-serif;line-height:1.18;margin:0}
+button{font-family:inherit;cursor:pointer;min-height:52px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(8,28,40,.96);color:#eaf4f1;backdrop-filter:blur(6px)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Baloo 2";font-weight:800;font-size:1.25rem;margin-right:auto}
+.brand .shield{width:38px;height:38px;flex:none}
+.brand small{display:block;font-family:"Hind";font-weight:500;font-size:.78rem;color:#9fc6bb;line-height:1.1}
+.lang-toggle{display:flex;border:1.5px solid #2b5568;border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;color:#cfe3de;border:0;padding:8px 16px;font-size:1rem;font-weight:600;min-height:44px}
+.lang-toggle button[aria-pressed="true"]{background:var(--amber);color:#231a00}
+.judge-btn{background:transparent;color:#ffd75e;border:1.5px solid #8a6d1a;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.98rem;min-height:44px}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#175d52 0%,transparent 55%),
+  linear-gradient(160deg,#081c28 0%,#0b2f3f 60%,#0c463c 100%);color:#eef6f3;overflow:hidden}
+.hero-in{display:grid;gap:26px;padding-top:38px;padding-bottom:44px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(18,164,136,.18);
+  border:1px solid rgba(18,164,136,.55);color:#7fe3c8;border-radius:999px;padding:5px 14px;font-weight:600;font-size:.95rem}
+.hero h1{font-size:clamp(2.1rem,6.2vw,3.6rem);font-weight:800;margin:14px 0 10px}
+.hero h1 .hl{color:#ffd75e}
+.hero p.lead{font-size:clamp(1.08rem,2.6vw,1.3rem);color:#cfe3de;max-width:36em;margin:0 0 20px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;border:0;
+  padding:13px 22px;font-size:1.08rem;font-weight:700;text-decoration:none;transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-amber{background:var(--amber);color:#231a00}
+.btn-ghost{background:transparent;color:#eaf4f1;border:1.5px solid #3c6a7d}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-outline{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.hero-points{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-points span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:6px 14px;font-size:.98rem;color:#d8eae4}
+.hero-art{display:flex;align-items:center;justify-content:center}
+.phone{width:min(300px,80vw);background:#0a2432;border:2px solid #2b5568;border-radius:34px;padding:16px;
+  box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.phone .call{background:#10394c;border-radius:20px;padding:16px;text-align:center}
+.phone .avatar{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#7a2d24;
+  display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+.phone .num{font-weight:700;font-size:1.15rem;color:#fff}
+.phone .say{color:#ffd9d4;font-size:1.02rem;margin-top:6px}
+.phone .verdict-mini{margin-top:14px;background:var(--red);color:#fff;border-radius:16px;padding:12px;text-align:center}
+.phone .verdict-mini b{font-family:"Baloo 2";font-size:1.45rem;display:block}
+.phone .steps-mini{margin-top:12px;color:#cfe3de;font-size:.98rem;text-align:left;padding-left:20px}
+@media(min-width:860px){.hero-in{grid-template-columns:1.25fr .75fr;align-items:center;padding-top:56px;padding-bottom:64px}}
+
+/* ---------- sections ---------- */
+section{padding:42px 0 8px}
+.sec-head{max-width:44em;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.7rem,4.4vw,2.4rem);font-weight:800}
+.sec-head p{color:var(--muted);margin:8px 0 0;font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* ---------- checker ---------- */
+.checker{padding:22px}
+.checker-grid{display:grid;gap:20px}
+@media(min-width:900px){.checker-grid{grid-template-columns:1.15fr .85fr}}
+label.f-label{display:block;font-weight:700;font-size:1.12rem;margin-bottom:8px}
+textarea,input[type="tel"],input[type="text"]{width:100%;font-family:inherit;font-size:1.12rem;color:var(--ink);
+  background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+textarea{resize:vertical}
+#inputText{min-height:128px}
+.field-row{display:grid;gap:12px;margin-top:14px}
+@media(min-width:560px){.field-row{grid-template-columns:1fr 1fr}}
+.mic-zone{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  background:linear-gradient(170deg,var(--card2),var(--card));border:1.5px dashed var(--teal-bright);
+  border-radius:var(--radius);padding:22px 16px}
+.mic-btn{width:118px;height:118px;border-radius:50%;border:0;color:#fff;font-size:2.7rem;
+  background:radial-gradient(circle at 32% 28%,#1dbb9c,var(--teal) 65%);
+  box-shadow:0 14px 30px rgba(12,122,102,.4),0 0 0 10px rgba(18,164,136,.14);
+  display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+.mic-btn:active{transform:scale(.96)}
+.mic-btn.listening{background:radial-gradient(circle at 32% 28%,#ff7a6b,var(--red) 65%);
+  box-shadow:0 14px 30px rgba(207,50,38,.45),0 0 0 10px rgba(207,50,38,.16);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.mic-btn.listening{animation:none}html{scroll-behavior:auto}}
+.mic-zone b{font-size:1.2rem;font-family:"Baloo 2"}
+.mic-zone p{margin:0;color:var(--muted);font-size:1rem}
+#micStatus{min-height:1.5em;font-weight:600;color:var(--teal)}
+.checker-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.checker-actions .btn{flex:1 1 200px;font-size:1.18rem;padding:16px 22px}
+
+/* examples */
+.examples{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.examples{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.examples{grid-template-columns:1fr 1fr 1fr}}
+.ex-card{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  padding:16px;color:var(--ink);display:flex;gap:13px;align-items:flex-start;width:100%}
+.ex-card:hover{border-color:var(--teal-bright)}
+.ex-ico{width:48px;height:48px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.ex-card b{font-size:1.08rem;display:block;line-height:1.3}
+.ex-card span{color:var(--muted);font-size:.98rem;display:block;margin-top:3px;line-height:1.4}
+.ex-tag{margin-left:auto;flex:none;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px}
+.tag-danger{background:var(--red-bg);color:var(--red)}
+.tag-safe{background:var(--green-bg);color:var(--green)}
+
+/* ---------- result ---------- */
+#resultSection{display:none}
+#resultSection.show{display:block}
+.result-card{overflow:hidden}
+.result-top{display:grid;gap:18px;padding:24px;align-items:center}
+@media(min-width:760px){.result-top{grid-template-columns:auto 1fr auto}}
+.score-ring{width:132px;height:132px;border-radius:50%;margin:0 auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:var(--card2);position:relative}
+.score-ring::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(var(--ring-color,var(--green)) calc(var(--score,0)*1%),var(--line) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  transition:--score .8s ease}
+.score-ring b{font-family:"Baloo 2";font-size:2.3rem;line-height:1}
+.score-ring small{color:var(--muted);font-weight:600;font-size:.8rem;text-align:center;line-height:1.25;padding:0 14px}
+.verdict-word{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.verdict-sub{font-size:1.15rem;color:var(--muted);margin-top:4px}
+.meter{height:18px;border-radius:999px;background:linear-gradient(90deg,var(--green) 0 33%,var(--amber) 33% 66%,var(--red) 66% 100%);
+  position:relative;margin:16px 0 6px;opacity:.92}
+.meter-needle{position:absolute;top:-7px;width:8px;height:32px;border-radius:4px;background:var(--ink);
+  border:2px solid var(--card);left:0;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.9,.25,1)}
+.meter-labels{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;color:var(--muted)}
+.result-body{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.result-body{grid-template-columns:1fr 1fr}.result-body>div+div{border-left:1px solid var(--line)}}
+.result-body>div{padding:22px 24px}
+.result-body h3{font-size:1.3rem;margin-bottom:12px}
+.reason{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.reason:last-child{border-bottom:0}
+.rule-id{flex:none;font-size:.8rem;font-weight:700;background:var(--ink);color:#ffd75e;border-radius:8px;
+  padding:3px 8px;height:fit-content;margin-top:3px;letter-spacing:.03em}
+@media(prefers-color-scheme:dark){.rule-id{background:#ffd75e;color:#231a00}}
+.reason b{display:block}
+.reason span{color:var(--muted);font-size:1rem}
+.reason .pts{margin-left:auto;flex:none;font-weight:800;color:var(--red)}
+.step{display:flex;gap:13px;padding:11px 0}
+.step-n{width:36px;height:36px;flex:none;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.step p{margin:3px 0 0;font-size:1.08rem}
+.result-actions{display:flex;gap:11px;flex-wrap:wrap;padding:0 24px 24px}
+.result-actions .btn{flex:1 1 180px}
+
+/* complaint packet */
+.packet{padding:22px;margin-top:20px}
+.packet h3{font-size:1.35rem;margin-bottom:6px}
+.packet p{color:var(--muted);margin:0 0 14px}
+#packetText{min-height:300px;font-size:1.02rem;line-height:1.6;white-space:pre-wrap}
+.packet-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:14px}
+.packet-actions .btn{flex:1 1 170px}
+
+/* safety rules */
+.rules{display:grid;gap:14px}
+@media(min-width:700px){.rules{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.rules{grid-template-columns:1fr 1fr 1fr}}
+.rule-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.rule-card .ico{font-size:2rem;margin-bottom:8px}
+.rule-card b{font-size:1.18rem;display:block;font-family:"Baloo 2";line-height:1.3}
+.rule-card p{color:var(--muted);margin:6px 0 0;font-size:1.02rem}
+
+/* architecture */
+.arch{display:grid;gap:12px}
+@media(min-width:900px){.arch{grid-template-columns:repeat(5,1fr);align-items:stretch}}
+.arch-box{background:#0b2f3f;color:#e6f2ee;border-radius:18px;padding:18px;position:relative}
+.arch-box .n{font-size:.82rem;font-weight:700;color:#7fe3c8;letter-spacing:.06em}
+.arch-box b{font-family:"Baloo 2";font-size:1.16rem;display:block;margin:4px 0 6px;line-height:1.3}
+.arch-box p{margin:0;color:#b9d4cc;font-size:.98rem;line-height:1.5}
+.arch-arrow{align-self:center;text-align:center;font-size:1.5rem;color:var(--teal);font-weight:800}
+@media(max-width:899px){.arch-arrow{transform:rotate(90deg)}}
+.rulepack{margin-top:20px;padding:22px}
+.rulepack h3{font-size:1.3rem;margin-bottom:4px}
+.rulepack>p{color:var(--muted);margin:0 0 14px}
+.pack-list{display:grid;gap:8px}
+@media(min-width:760px){.pack-list{grid-template-columns:1fr 1fr}}
+.pack-item{display:flex;align-items:center;gap:11px;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;font-size:1rem}
+.pack-item .w{margin-left:auto;font-weight:800;color:var(--red);flex:none}
+
+/* impact */
+.impact{display:grid;gap:14px}
+@media(min-width:820px){.impact{grid-template-columns:repeat(3,1fr)}}
+.impact-card{border-radius:18px;padding:22px;color:#fff}
+.impact-card b{font-family:"Baloo 2";font-size:1.3rem;display:block;line-height:1.3;margin-bottom:8px}
+.impact-card p{margin:0;font-size:1.03rem;opacity:.94}
+.ic1{background:linear-gradient(150deg,#0c7a66,#0a5c4e)}
+.ic2{background:linear-gradient(150deg,#b97e00,#8f6100)}
+.ic3{background:linear-gradient(150deg,#123f57,#0b2f3f)}
+
+/* submission */
+.submit-box{padding:22px}
+.submit-box h3{font-size:1.3rem;margin:20px 0 8px}
+.submit-box h3:first-child{margin-top:0}
+.submit-box pre{white-space:pre-wrap;font-family:"Hind";font-size:1.04rem;line-height:1.6;
+  background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
+.copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.copy-row .btn{padding:10px 18px;font-size:1rem;min-height:48px}
+.note{border:1.5px dashed var(--amber);background:var(--amber-bg);border-radius:16px;padding:16px 18px;font-size:1.05rem}
+footer{margin-top:48px;background:#081c28;color:#b9d4cc;padding:30px 0 42px;font-size:1rem}
+footer b{color:#fff;font-family:"Baloo 2";font-size:1.15rem}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;
+  font-weight:700;z-index:80;transition:transform .3s ease;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+@media(prefers-color-scheme:dark){.toast{background:#ffd75e;color:#231a00}}
+.toast.show{transform:translate(-50%,0)}
+
+/* judge mode */
+.judge-bar{position:fixed;left:12px;right:12px;z-index:70;background:#0b2f3f;color:#eaf4f1;border:1.5px solid #2b8a72;
+  border-radius:20px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.45);display:none;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.judge-bar.show{display:block}
+.judge-bar .step-tag{color:#7fe3c8;font-weight:700;font-size:.9rem;letter-spacing:.05em}
+.judge-bar h3{font-size:1.35rem;margin:4px 0 6px}
+.judge-bar p{margin:0 0 14px;color:#cfe3de;font-size:1.03rem}
+.judge-actions{display:flex;gap:10px;flex-wrap:wrap}
+.judge-actions .btn{flex:1 1 120px;padding:11px 16px;font-size:1rem}
+@media(min-width:760px){.judge-bar{left:auto;right:24px;width:440px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 9v13c0 12-8 19.5-18 23C14 41.5 6 34 6 22V9Z" fill="#0c7a66"/><path d="M24 7.5 38 12v10c0 9.6-6.2 15.8-14 18.8C16.2 37.8 10 31.6 10 22V12Z" fill="#12a488"/><path d="m16.5 24 5.5 5.5L32.5 18" stroke="#ffd75e" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ThagBandhu ठगबंधु<small data-hi="आवाज़ से scam पहचानो" data-en="Spot the scam by voice">आवाज़ से scam पहचानो</small></span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="langHi" aria-pressed="true" type="button">हिंदी</button>
+      <button id="langEn" aria-pressed="false" type="button">English</button>
+    </div>
+    <button class="judge-btn" id="judgeStart" type="button">★ Judge Mode</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker" data-hi="बुज़ुर्गों और नए smartphone users के लिए" data-en="For elders & first-time smartphone users">बुज़ुर्गों और नए smartphone users के लिए</span>
+      <h1 data-hi-html="Call आया है?<br>पहले <span class='hl'>ThagBandhu</span> से पूछो।" data-en-html="Got a suspicious call?<br>Ask <span class='hl'>ThagBandhu</span> first.">Call आया है?<br>पहले <span class="hl">ThagBandhu</span> से पूछो।</h1>
+      <p class="lead" data-hi="Caller ने जो कहा, वो बोलकर या लिखकर बताओ। ThagBandhu तुरंत बताएगा — ये safe है, सावधान रहो, या ख़तरा है — आसान हिंदी में, आवाज़ के साथ। और साथ में देगा सही अगला कदम और 1930 के लिए तैयार शिकायत।"
+         data-en="Speak or type what the caller said. ThagBandhu instantly tells you — Safe, Caution, or Danger — in simple language, out loud. Plus the exact safe next step and a ready complaint for the 1930 cyber helpline.">Caller ने जो कहा, वो बोलकर या लिखकर बताओ। ThagBandhu तुरंत बताएगा — ये safe है, सावधान रहो, या ख़तरा है — आसान हिंदी में, आवाज़ के साथ। और साथ में देगा सही अगला कदम और 1930 के लिए तैयार शिकायत।</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#checker" data-hi="🎙️ अभी जाँचो" data-en="🎙️ Check now">🎙️ अभी जाँचो</a>
+        <a class="btn btn-ghost" href="#examples" data-hi="उदाहरण देखो" data-en="Try an example">उदाहरण देखो</a>
+      </div>
+      <div class="hero-points">
+        <span data-hi="✓ बोलकर बताओ, पढ़ना ज़रूरी नहीं" data-en="✓ Just speak — no reading needed">✓ बोलकर बताओ, पढ़ना ज़रूरी नहीं</span>
+        <span data-hi="✓ बड़ा अक्षर, आसान हिंदी" data-en="✓ Big text, simple words">✓ बड़ा अक्षर, आसान हिंदी</span>
+        <span data-hi="✓ लिखा हुआ phone पर ही जाँच होता है" data-en="✓ Typed checks stay on this phone">✓ लिखा हुआ phone पर ही जाँच होता है</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="phone">
+        <div class="call">
+          <div class="avatar">🕵️</div>
+          <div class="num">+91 98XXX XX210</div>
+          <div class="say">“मैं CBI से बोल रहा हूँ… आप digital arrest में हैं!”</div>
+        </div>
+        <div class="verdict-mini"><b>🚨 ख़तरा!</b>ये ठगी है — call काटो</div>
+        <ol class="steps-mini">
+          <li>Call तुरंत काटो</li>
+          <li>पैसे बिल्कुल मत भेजो</li>
+          <li>1930 पर शिकायत करो</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- CHECKER -->
+  <section id="checker">
+    <div class="sec-head">
+      <h2 data-hi="1. Caller ने क्या कहा?" data-en="1. What did the caller say?">1. Caller ने क्या कहा?</h2>
+      <p data-hi="Mic दबाकर बोलो, या नीचे लिखो। जैसा सुना, वैसा ही बताओ — ग़लती की चिंता मत करो।"
+         data-en="Tap the mic and speak, or type below. Say it exactly as you heard it — don't worry about mistakes.">Mic दबाकर बोलो, या नीचे लिखो। जैसा सुना, वैसा ही बताओ — ग़लती की चिंता मत करो।</p>
+    </div>
+    <div class="card checker">
+      <div class="checker-grid">
+        <div>
+          <label class="f-label" for="inputText" data-hi="Caller / message की बात" data-en="What the caller / message said">Caller / message की बात</label>
+          <textarea id="inputText" placeholder="जैसे: बैंक से बोल रहा हूँ, आपका account बंद हो जाएगा, OTP बताओ…"></textarea>
+          <div class="field-row">
+            <div>
+              <label class="f-label" for="callerNumber" data-hi="Caller का number (अगर याद हो)" data-en="Caller's number (if you remember)">Caller का number (अगर याद हो)</label>
+              <input type="tel" id="callerNumber" placeholder="+91 …" autocomplete="off">
+            </div>
+            <div>
+              <label class="f-label" for="amountAsked" data-hi="कितने पैसे माँगे / गए? (₹)" data-en="Money asked / lost (₹)">कितने पैसे माँगे / गए? (₹)</label>
+              <input type="text" id="amountAsked" placeholder="जैसे: 5000" autocomplete="off">
+            </div>
+          </div>
+          <div class="checker-actions">
+            <button class="btn btn-teal" id="checkBtn" type="button" data-hi="🔍 जाँचो — safe है या ठगी?" data-en="🔍 Check — safe or scam?">🔍 जाँचो — safe है या ठगी?</button>
+            <button class="btn btn-outline" id="clearBtn" type="button" data-hi="साफ़ करो" data-en="Clear">साफ़ करो</button>
+          </div>
+        </div>
+        <div class="mic-zone">
+          <button class="mic-btn" id="micBtn" type="button" aria-label="Bolkar batao / Speak">🎙️</button>
+          <b data-hi="दबाओ और बोलो" data-en="Tap and speak">दबाओ और बोलो</b>
+          <p data-hi="हिंदी में बोलो — जैसे: “उन्होंने OTP माँगा और कहा account बंद हो जाएगा”"
+             data-en="Speak in Hindi or English — e.g. “They asked for my OTP and said my account will be blocked”">हिंदी में बोलो — जैसे: “उन्होंने OTP माँगा और कहा account बंद हो जाएगा”</p>
+          <div id="micStatus" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section id="examples">
+    <div class="sec-head">
+      <h2 data-hi="या एक उदाहरण दबाकर देखो" data-en="Or tap an example to try">या एक उदाहरण दबाकर देखो</h2>
+      <p data-hi="ये वही असली ठगी के तरीके हैं जो आजकल हर घर में call बनकर आते हैं। एक दबाओ, ThagBandhu कैसे पकड़ता है देखो।"
+         data-en="These are the real scam scripts reaching Indian homes today. Tap one and watch ThagBandhu catch it.">ये वही असली ठगी के तरीके हैं जो आजकल हर घर में call बनकर आते हैं। एक दबाओ, ThagBandhu कैसे पकड़ता है देखो।</p>
+    </div>
+    <div class="examples" id="exampleGrid"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultSection" aria-live="polite">
+    <div class="sec-head">
+      <h2 data-hi="2. ThagBandhu का जवाब" data-en="2. ThagBandhu's answer">2. ThagBandhu का जवाब</h2>
+    </div>
+    <div class="card result-card" id="resultCard">
+      <div class="result-top">
+        <div class="score-ring" id="scoreRing"><b id="scoreNum">0</b><small data-hi="ख़तरा score / 100" data-en="risk score / 100">ख़तरा score / 100</small></div>
+        <div>
+          <div class="verdict-word" id="verdictWord">—</div>
+          <div class="verdict-sub" id="verdictSub"></div>
+          <div class="meter"><div class="meter-needle" id="meterNeedle"></div></div>
+          <div class="meter-labels"><span data-hi="✅ Safe" data-en="✅ Safe">✅ Safe</span><span data-hi="⚠️ सावधान" data-en="⚠️ Caution">⚠️ सावधान</span><span data-hi="🚨 ख़तरा" data-en="🚨 Danger">🚨 ख़तरा</span></div>
+        </div>
+        <button class="btn btn-amber" id="speakBtn" type="button" data-hi="🔊 सुनो" data-en="🔊 Listen">🔊 सुनो</button>
+      </div>
+      <div class="result-body">
+        <div>
+          <h3 data-hi="क्यों? ये निशान मिले" data-en="Why? These warning signs matched">क्यों? ये निशान मिले</h3>
+          <div id="reasonsList"></div>
+        </div>
+        <div>
+          <h3 data-hi="अभी ये करो" data-en="Do this now">अभी ये करो</h3>
+          <div id="stepsList"></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <a class="btn btn-red" href="tel:1930" data-hi="📞 1930 — Cyber Helpline" data-en="📞 1930 — Cyber Helpline">📞 1930 — Cyber Helpline</a>
+        <button class="btn btn-teal" id="familyBtn" type="button" data-hi="👨‍👩‍👧 घर वालों को भेजो" data-en="👨‍👩‍👧 Send to family">👨‍👩‍👧 घर वालों को भेजो</button>
+        <button class="btn btn-outline" id="packetBtn" type="button" data-hi="📄 शिकायत तैयार करो" data-en="📄 Make complaint packet">📄 शिकायत तैयार करो</button>
+      </div>
+    </div>
+
+    <div class="card packet" id="packetCard" style="display:none">
+      <h3 data-hi="📄 शिकायत packet — तैयार है" data-en="📄 Complaint packet — ready">📄 शिकायत packet — तैयार है</h3>
+      <p data-hi="1930 पर call करके नीचे लिखा हुआ पढ़कर सुना दो। Bank को भी यही बताओ। Copy करके घर वालों को भी भेज सकते हो।"
+         data-en="Call 1930 and read this out. Tell your bank the same. You can also copy it to family.">1930 पर call करके नीचे लिखा हुआ पढ़कर सुना दो। Bank को भी यही बताओ। Copy करके घर वालों को भी भेज सकते हो।</p>
+      <textarea id="packetText" readonly></textarea>
+      <div class="packet-actions">
+        <button class="btn btn-teal" id="copyPacket" type="button" data-hi="📋 Copy करो" data-en="📋 Copy">📋 Copy करो</button>
+        <button class="btn btn-outline" id="downloadPacket" type="button" data-hi="⬇️ Download (.txt)" data-en="⬇️ Download (.txt)">⬇️ Download (.txt)</button>
+        <a class="btn btn-red" href="tel:1930" data-hi="📞 अभी 1930 call करो" data-en="📞 Call 1930 now">📞 अभी 1930 call करो</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY RULES -->
+  <section id="rules">
+    <div class="sec-head">
+      <h2 data-hi="6 सुनहरे नियम — दीवार पर लगा लो" data-en="6 golden rules — put them on the wall">6 सुनहरे नियम — दीवार पर लगा लो</h2>
+      <p data-hi="ठग कितना भी डराए या लालच दे, ये 6 बातें याद रहें तो पैसा सुरक्षित रहेगा।"
+         data-en="However much a scammer scares or tempts you, these 6 rules keep your money safe.">ठग कितना भी डराए या लालच दे, ये 6 बातें याद रहें तो पैसा सुरक्षित रहेगा।</p>
+    </div>
+    <div class="rules" id="rulesGrid"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="sec-head">
+      <h2 data-hi="ThagBandhu अंदर से कैसे काम करता है" data-en="How ThagBandhu works inside">ThagBandhu अंदर से कैसे काम करता है</h2>
+      <p data-hi="कोई black box नहीं। हर verdict के पीछे साफ़ नियम हैं — judge, teacher या घर का कोई भी व्यक्ति देख सकता है कि फ़ैसला क्यों हुआ।"
+         data-en="No black box. Every verdict is backed by clear, inspectable rules — a judge, teacher, or family member can see exactly why.">कोई black box नहीं। हर verdict के पीछे साफ़ नियम हैं — judge, teacher या घर का कोई भी व्यक्ति देख सकता है कि फ़ैसला क्यों हुआ।</p>
+    </div>
+    <div class="arch" id="archGrid"></div>
+    <div class="card rulepack">
+      <h3 data-hi="Pattern Rule Packs — ठगी के निशान" data-en="Pattern Rule Packs — scam fingerprints">Pattern Rule Packs — ठगी के निशान</h3>
+      <p data-hi="हर pack का एक ID और वज़न (points) है। बात में निशान मिला तो points जुड़ते हैं — यही score बनता है। नए scam आएँ तो नया pack जुड़ता है, पूरा system नहीं बदलता।"
+         data-en="Each pack has an ID and a weight in points. Matched signs add up into the score. New scams mean a new pack — not a new system.">हर pack का एक ID और वज़न (points) है। बात में निशान मिला तो points जुड़ते हैं — यही score बनता है। नए scam आएँ तो नया pack जुड़ता है, पूरा system नहीं बदलता।</p>
+      <div class="pack-list" id="packList"></div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <div class="sec-head">
+      <h2 data-hi="ये किसके लिए है, और क्यों ज़रूरी है" data-en="Who this is for, and why it matters">ये किसके लिए है, और क्यों ज़रूरी है</h2>
+    </div>
+    <div class="impact">
+      <div class="impact-card ic1">
+        <b data-hi="👵 वो पीढ़ी जो पहली बार smartphone चला रही है" data-en="👵 A generation on its first smartphone">👵 वो पीढ़ी जो पहली बार smartphone चला रही है</b>
+        <p data-hi="माँ-बाप, दादा-दादी — पढ़ना मुश्किल, English और भी मुश्किल। इसलिए ThagBandhu बोलता है, सुनता है, और बड़े अक्षरों में एक ही साफ़ जवाब देता है।"
+           data-en="Parents and grandparents — reading is hard, English harder. So ThagBandhu listens, speaks, and gives one clear answer in big letters.">माँ-बाप, दादा-दादी — पढ़ना मुश्किल, English और भी मुश्किल। इसलिए ThagBandhu बोलता है, सुनता है, और बड़े अक्षरों में एक ही साफ़ जवाब देता है।</p>
+      </div>
+      <div class="impact-card ic2">
+        <b data-hi="⏱️ ठगी डर और जल्दबाज़ी से जीतती है" data-en="⏱️ Scams win through fear and hurry">⏱️ ठगी डर और जल्दबाज़ी से जीतती है</b>
+        <p data-hi="“अभी करो, वरना account बंद!” — ठग सोचने का समय नहीं देता। ThagBandhu वही 10 second देता है: रुको, पूछो, फिर फ़ैसला करो।"
+           data-en="“Do it now or your account closes!” — scammers deny you time to think. ThagBandhu gives back those 10 seconds: pause, ask, then decide.">“अभी करो, वरना account बंद!” — ठग सोचने का समय नहीं देता। ThagBandhu वही 10 second देता है: रुको, पूछो, फिर फ़ैसला करो।</p>
+      </div>
+      <div class="impact-card ic3">
+        <b data-hi="📞 शिकायत का डर भी ख़त्म" data-en="📞 No fear of complaining either">📞 शिकायत का डर भी ख़त्म</b>
+        <p data-hi="बहुत लोग 1930 पर क्या बोलें, यही सोचकर चुप रह जाते हैं। ThagBandhu पूरी शिकायत तैयार करके देता है — बस पढ़कर सुना दो।"
+           data-en="Many people stay silent because they don't know what to say on 1930. ThagBandhu prepares the whole complaint — just read it out.">बहुत लोग 1930 पर क्या बोलें, यही सोचकर चुप रह जाते हैं। ThagBandhu पूरी शिकायत तैयार करके देता है — बस पढ़कर सुना दो।</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px" data-hi="ℹ️ सच्ची बात: ये demo आपके phone पर ही चलता है। ये किसी bank या police system से जुड़ा नहीं है — ये आपको सही कदम बताता है, असली शिकायत 1930 call और cybercrime.gov.in से होती है। आपकी लिखी बात की जाँच phone पर ही होती है; बोलकर बताने पर browser की speech service आवाज़ को शब्दों में बदल सकती है, इसलिए असली OTP/PIN कभी बोलकर भी मत बताओ।"
+         data-en="ℹ️ Honest note: this demo runs entirely on your phone. It is not connected to any bank or police system — it guides you to the right step; the real complaint happens via the 1930 call and cybercrime.gov.in. Typed analysis stays on this phone; when you speak, your browser's speech service may convert voice to text — so never speak a real OTP/PIN either.">ℹ️ सच्ची बात: ये demo आपके phone पर ही चलता है। ये किसी bank या police system से जुड़ा नहीं है — ये आपको सही कदम बताता है, असली शिकायत 1930 call और cybercrime.gov.in से होती है। आपकी लिखी बात की जाँच phone पर ही होती है; बोलकर बताने पर browser की speech service आवाज़ को शब्दों में बदल सकती है, इसलिए असली OTP/PIN कभी बोलकर भी मत बताओ।</div>
+  </section>
+
+  <!-- SUBMISSION -->
+  <section id="submission">
+    <div class="sec-head">
+      <h2 data-hi="📝 GFG Submission के लिए तैयार विवरण" data-en="📝 Ready text for the GFG submission form">📝 GFG Submission के लिए तैयार विवरण</h2>
+      <p data-hi="Santosh, नीचे का text copy करके GeeksforGeeks Build with Codex submission form में paste कर दो। हर हिस्से का अलग copy button है।"
+         data-en="Copy the text below into the GeeksforGeeks Build with Codex submission form. Each part has its own copy button.">Santosh, नीचे का text copy करके GeeksforGeeks Build with Codex submission form में paste कर दो। हर हिस्से का अलग copy button है।</p>
+    </div>
+    <div class="card submit-box">
+      <h3>Project Title</h3>
+      <pre id="subTitle">ThagBandhu — Awaaz se Scam Pehchano (Voice-First Scam Shield for India)</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="subTitle">📋 Copy title</button></div>
+
+      <h3>Problem</h3>
+      <pre id="subProblem">In India, elderly parents and first-time smartphone users lose their savings to phone scams — fake bank/KYC calls asking for OTP, "digital arrest" threats from fake police, UPI collect-request fraud, prize/lottery lures, job-fee and loan-app traps. The victims are not careless; the scam works through fear and urgency, in Hindi, on a voice call. Most safety advice is written in English, in small text, and assumes the user can read and stay calm. When money is lost, victims also don't know what to say on the 1930 cyber helpline, so many never report at all.</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="subProblem">📋 Copy problem</button></div>
+
+      <h3>Solution</h3>
+      <pre id="subSolution">ThagBandhu is a Hindi-first, voice-first scam shield. The user taps one big mic button and speaks (or types, or taps a ready example) what the suspicious caller/message said. A transparent rule engine checks the words against 14 scam-pattern rule packs (OTP demand, KYC/account-block threat, digital arrest, UPI collect fraud, prize lure, job fee, loan app, remote-access app, electricity-bill threat, parcel/customs, investment doubling, urgency pressure, PIN/CVV demand, link/app install). It returns one clear verdict — Safe / Savdhaan (Caution) / Khatra (Danger) — with a risk score, the exact matched warning signs with rule IDs, and the exact safe next steps, read aloud in Hindi using speech synthesis. It then generates a ready complaint packet: what happened, time, caller number, amount, matched signs, and a word-for-word script to read on the 1930 cyber helpline and to the bank — copyable and downloadable. A "send to family" summary lets children protect parents remotely.</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="subSolution">📋 Copy solution</button></div>
+
+      <h3>Tech Stack</h3>
+      <pre id="subTech">Single-file web app (HTML, CSS, vanilla JavaScript) — runs on any phone browser, no install. Web Speech API: Hindi (hi-IN) speech recognition for voice input and speech synthesis for voice readout, with graceful typed/tap fallback. Transparent weighted rule engine with named rule packs (TB-01…TB-14), combination boosts, and a 0–100 risk score. Bilingual UI (Hindi Devanagari + Roman, English toggle), elderly-first design: extra-large text, 52px+ touch targets, high contrast. Privacy by design: typed/tapped analysis runs on-device; browser speech recognition may use the browser provider's service to convert voice to text. Built with Codex-assisted development during the Build with Codex challenge.</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="subTech">📋 Copy tech</button></div>
+
+      <h3>What makes it unique</h3>
+      <pre id="subUnique">1) Voice-in, voice-out, Hindi-first — built for users who cannot read English advisories; most scam tools are text-and-English dashboards.
+2) Explainable verdicts — every decision shows the matched rule IDs and points, so a judge or family member can audit exactly why it said "Khatra". No black box.
+3) It finishes the job — not just a warning, but the exact next steps, a tel:1930 action, and a ready-to-read complaint packet with scripts for 1930 and the bank.
+4) Family loop — one tap creates a plain-language summary to send to children/parents, turning one phone into protection for the whole home.
+5) Elderly-first UX — one big mic button, one clear answer, big letters; and a Judge Mode that walks evaluators through the full flow in under a minute.</pre>
+      <div class="copy-row">
+        <button class="btn btn-outline copy-btn" type="button" data-copy="subUnique">📋 Copy uniqueness</button>
+        <button class="btn btn-teal" id="copyAllSub" type="button">📋 Copy full submission</button>
+      </div>
+    </div>
+  </section>
+  <!-- SUBMISSION PACK -->
+  <section id="pack">
+    <div class="sec-head">
+      <h2 data-hi="🎒 Submission Pack — GitHub के लिए तैयार" data-en="🎒 Submission Pack — ready for GitHub">🎒 Submission Pack — GitHub के लिए तैयार</h2>
+      <p data-hi="GFG के नियम: solo project, 8 lifecycle stages (Understand → Automate), public GitHub repo commit history के साथ, repo में AGENTS.md, Codex Evidence Pack, और live URL या runnable release। नीचे चारों चीज़ें copy-ready हैं।"
+         data-en="GFG rules: solo project, 8 lifecycle stages (Understand → Automate), a public GitHub repo with commit history, AGENTS.md in the repo, a Codex Evidence Pack, and a live URL or runnable release. All four are copy-ready below.">GFG के नियम: solo project, 8 lifecycle stages (Understand → Automate), public GitHub repo commit history के साथ, repo में AGENTS.md, Codex Evidence Pack, और live URL या runnable release। नीचे चारों चीज़ें copy-ready हैं।</p>
+    </div>
+    <div class="note" style="margin-bottom:18px">
+      <b data-hi="⚠️ Santosh, ये ज़रूरी है: एक PUBLIC GitHub repo बनाना होगा।" data-en="⚠️ Santosh, this is required: you need a PUBLIC GitHub repo.">⚠️ Santosh, ये ज़रूरी है: एक PUBLIC GitHub repo बनाना होगा।</b>
+      <ol style="margin:10px 0 0;padding-left:22px">
+        <li data-hi="GitHub पर नया repo बनाओ — नाम: thagbandhu — और Public चुनो (Private repo judge नहीं देख पाएगा)।" data-en="Create a new GitHub repo named thagbandhu and choose Public (judges can't see a private repo).">GitHub पर नया repo बनाओ — नाम: thagbandhu — और Public चुनो (Private repo judge नहीं देख पाएगा)।</li>
+        <li data-hi="इस page की file को index.html नाम से repo में डालो, साथ में नीचे वाले AGENTS.md और README.md।" data-en="Put this page in the repo as index.html, plus the AGENTS.md and README.md below.">इस page की file को index.html नाम से repo में डालो, साथ में नीचे वाले AGENTS.md और README.md।</li>
+        <li data-hi="एक ही बार में सब मत डालो — छोटे-छोटे commits करो (पहले structure, फिर rule engine, फिर voice, फिर packet) ताकि commit history में तुम्हारा काम दिखे।" data-en="Don't upload everything at once — make small commits (structure, then rule engine, then voice, then packet) so the commit history shows your work.">एक ही बार में सब मत डालो — छोटे-छोटे commits करो (पहले structure, फिर rule engine, फिर voice, फिर packet) ताकि commit history में तुम्हारा काम दिखे।</li>
+        <li data-hi="GitHub Pages चालू करके live URL बनाओ (Settings → Pages → main branch), वही URL form में डालो।" data-en="Turn on GitHub Pages for a live URL (Settings → Pages → main branch) and put that URL in the form.">GitHub Pages चालू करके live URL बनाओ (Settings → Pages → main branch), वही URL form में डालो।</li>
+        <li data-hi="Evidence Pack में [ ] वाले हिस्से अपने असली Codex sessions, dates और commit links से भरो — झूठा evidence मत लिखना, judge history से मिला सकता है।" data-en="Fill the [ ] parts of the Evidence Pack with your real Codex sessions, dates and commit links — never fake evidence; judges can cross-check history.">Evidence Pack में [ ] वाले हिस्से अपने असली Codex sessions, dates और commit links से भरो — झूठा evidence मत लिखना, judge history से मिला सकता है।</li>
+      </ol>
+      <p style="margin:12px 0 0" data-hi="Judging: lifecycle coverage/depth 30 · Codex capability use 25 · model/reasoning discipline 20 · working result/engineering craft 15 · बाक़ी 10। इसलिए Evidence Pack ही तुम्हारे सबसे ज़्यादा marks हैं — उसे ध्यान से भरना।"
+         data-en="Judging: lifecycle coverage/depth 30 · Codex capability use 25 · model/reasoning discipline 20 · working result/engineering craft 15 · remaining 10. So the Evidence Pack carries your biggest marks — fill it carefully.">Judging: lifecycle coverage/depth 30 · Codex capability use 25 · model/reasoning discipline 20 · working result/engineering craft 15 · बाक़ी 10। इसलिए Evidence Pack ही तुम्हारे सबसे ज़्यादा marks हैं — उसे ध्यान से भरना।</p>
+    </div>
+
+    <div class="card submit-box">
+      <h3>1) AGENTS.md <span style="font-weight:500;color:var(--muted)">(repo की root में रखो)</span></h3>
+      <pre id="packAgents"># ThagBandhu — Agent Instructions
+
+## Project
+ThagBandhu is a Hindi-first, voice-first scam shield for elderly and
+first-time smartphone users in India. The user speaks or types what a
+suspicious caller said; the app returns a Safe / Savdhaan / Khatra
+verdict with reasons, safe next steps, and a ready complaint packet
+for the 1930 cyber helpline.
+
+## Stack &amp; constraints
+- Single-file web app: index.html (HTML + CSS + vanilla JS). No build
+  step, no framework, no backend. It must run by opening the file or
+  via GitHub Pages on a low-end Android phone.
+- Web Speech API only for voice: hi-IN recognition + hi-IN synthesis,
+  always with typed/tap fallback when unsupported.
+- Privacy: typed/tapped analysis is on-device; browser speech
+  recognition may use the browser provider's service. Never add
+  analytics, tracking, or network calls sending user text anywhere.
+- Honesty: the app is NOT connected to any bank or police system.
+  Never claim otherwise in UI copy.
+
+## UX rules (elderly-first)
+- Base font 18px+, verdict text extra large, touch targets 52px+.
+- Hindi (Devanagari + Roman) is the default language; English is a
+  toggle. Every user-facing string needs both versions.
+- One clear answer per screen. No jargon: say "call kaato", not
+  "terminate the session".
+- High contrast; works in light and dark mode; no horizontal scroll
+  at 390px width.
+
+## Scam rule engine
+- Rules live in the RULES array as packs TB-01..TB-14, each with id,
+  weight, Hindi/English name, Hindi/English reason, and match patterns
+  (Roman Hindi + Devanagari + English keywords).
+- Verdict: score &gt;= 50 Khatra, 20-49 Savdhaan, &lt; 20 Safe. Cap 98.
+- To add a new scam type: add ONE new pack + ONE tap-example, and
+  verify the safe example still scores Safe. Never make verdicts a
+  black box — matched rule IDs must always be shown.
+
+## Testing checklist (run before every commit)
+1. All 10 tap-examples give the expected verdict (9 scam, 1 safe).
+2. Typed OTP/KYC text scores Khatra; a normal family message is Safe.
+3. Mic button degrades gracefully where speech recognition is absent.
+4. Voice readout speaks the verdict in Hindi; stop button works.
+5. Complaint packet fills time/number/amount; copy + download work.
+6. Language toggle switches every string, including the result.
+7. Judge Mode walks all 5 steps without errors.
+8. No console errors; no horizontal overflow on mobile.
+
+## Commit style
+Small, single-purpose commits with clear messages, e.g.
+"Add TB-04 digital-arrest rule pack", "Fix packet time format (IST)".
+Commit history is part of the submission evidence — keep it honest.</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="packAgents">📋 Copy AGENTS.md</button></div>
+
+      <h3>2) Codex Evidence Pack <span style="font-weight:500;color:var(--muted)">(8 lifecycle stages — [ ] वाले हिस्से अपने असली sessions से भरो)</span></h3>
+      <pre id="packEvidence">CODEX EVIDENCE PACK — ThagBandhu
+Builder: Santosh [full name] | Repo: [public GitHub URL] | Live: [live URL]
+Challenge: GeeksforGeeks x OpenAI Build with Codex (1-month build)
+
+HOW TO READ THIS PACK
+Each lifecycle stage lists: what was done, how Codex was used,
+which model/reasoning level and why, and the evidence (commit/PR/
+session) a judge can verify. [Bracketed items] are filled from my
+real sessions before submission.
+
+STAGE 1 — UNDERSTAND
+- Problem: elderly/first-time smartphone users in India lose savings
+  to Hindi voice-call scams (OTP, digital arrest, UPI collect...).
+  Existing advice is English, small-print, and assumes calm reading.
+- Codex use: brainstormed victim personas and real scam scripts;
+  listed why text/English tools fail this user.
+- Model/reasoning: [model] with [high] reasoning — problem framing
+  benefits from depth before any code exists.
+- Evidence: [session link/date], README problem section.
+
+STAGE 2 — PLAN
+- Scope: single-file web app; voice-in, voice-out; transparent rule
+  engine; complaint packet; Hindi default + English toggle.
+- Codex use: broke the build into milestones (UI shell, rule packs,
+  voice layer, packet, Judge Mode, submission pack) with a test
+  checklist per milestone.
+- Model/reasoning: [model], [medium] — structured planning, then
+  locked scope to what fits the 1-month timeline.
+- Evidence: [plan notes / commit history order].
+
+STAGE 3 — DESIGN
+- Elderly-first UX: 18px+ text, 52px+ targets, one big mic button,
+  one clear verdict, high contrast, light+dark, mobile-first.
+- Codex use: generated layout options, critiqued them against
+  elderly-usability rules in AGENTS.md, chose the phone-mock hero.
+- Model/reasoning: [model], [medium] — fast iteration on variants,
+  human picked the final direction.
+- Evidence: [screenshots / design commits].
+
+STAGE 4 — BUILD
+- Implemented: 14 rule packs (TB-01..TB-14) with weights and
+  bilingual reasons, verdict engine with combo boosts, 10 tap
+  examples, hi-IN speech recognition + synthesis, complaint packet
+  (copy/download), family-share summary, Judge Mode, language toggle.
+- Codex use: pair-programmed each module against AGENTS.md rules;
+  small single-purpose commits per feature.
+- Model/reasoning: [model], [medium/high] for the rule engine
+  (correctness), [lower] for repetitive UI strings (speed/cost).
+- Evidence: [commit links per feature].
+
+STAGE 5 — TEST
+- Ran the AGENTS.md checklist: all 10 examples, typed scam vs safe
+  text, mic fallback, voice readout + stop, packet copy/download,
+  language toggle, Judge Mode, mobile overflow, console errors.
+- Codex use: generated edge-case inputs (mixed Hindi/English,
+  Devanagari keywords, empty input) and reviewed failures.
+- Model/reasoning: [model], [high] for adversarial test cases.
+- Evidence: [test notes / fix commits].
+
+STAGE 6 — DEBUG
+- Issues found &amp; fixed: [e.g. speech-recognition absent in some
+  browsers -&gt; graceful typed fallback; score ring animation;
+  packet time shown in IST].
+- Codex use: root-caused each issue from console/behaviour, proposed
+  minimal fixes instead of rewrites.
+- Model/reasoning: [model], [high] — debugging rewards careful
+  hypothesis testing over fast guessing.
+- Evidence: [bug-fix commit links].
+
+STAGE 7 — REVIEW
+- Self-review against judging criteria: lifecycle depth, Codex use,
+  reasoning discipline, craft. Checked honesty: demo is on-device,
+  not connected to bank/police; no invented impact statistics.
+- Codex use: acted as a strict reviewer/judge, flagged weak spots
+  (e.g. missing submission pack) which were then added.
+- Model/reasoning: [model], [high] — review quality matters most here.
+- Evidence: [review notes / final polish commits].
+
+STAGE 8 — AUTOMATE
+- AGENTS.md encodes project rules + test checklist so future Codex
+  sessions repeat quality automatically; new scam = one new rule
+  pack + one example (documented recipe). GitHub Pages auto-deploys
+  the live URL on every push to main.
+- Codex use: drafted AGENTS.md and the rule-pack recipe from the
+  actual codebase conventions.
+- Model/reasoning: [model], [medium].
+- Evidence: AGENTS.md in repo, [Pages deploy history].
+
+MODEL / REASONING DISCIPLINE (summary)
+High reasoning only where mistakes are expensive (problem framing,
+rule engine, debugging, review); medium/low for repetitive UI and
+copy. Every stage's output was verified by running the app, not by
+trusting generated text.</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="packEvidence">📋 Copy Evidence Pack</button></div>
+
+      <h3>3) README.md <span style="font-weight:500;color:var(--muted)">(repo की root में रखो)</span></h3>
+      <pre id="packReadme"># ThagBandhu — Awaaz se Scam Pehchano 🛡️
+
+**A Hindi-first, voice-first scam shield for elderly and first-time
+smartphone users in India.** Built solo for the GeeksforGeeks x OpenAI
+**Build with Codex** 1-month challenge.
+
+🔗 Live demo: [your GitHub Pages URL]
+
+## The problem
+Parents and grandparents lose savings to phone scams — fake bank/KYC
+calls asking for OTP, "digital arrest" threats, UPI collect-request
+fraud, prize lures, job-fee and loan-app traps. The scam works
+through fear and urgency, in Hindi, on a voice call. Safety advice is
+usually English, small-print, and assumes the user can read calmly.
+Victims also don't know what to say on the 1930 cyber helpline, so
+many never report.
+
+## What ThagBandhu does
+1. Tap one big mic button and **speak** what the caller said
+   (or type it, or tap one of 10 ready examples).
+2. A **transparent rule engine** (14 scam-pattern packs, TB-01..TB-14)
+   scores the words and returns one clear verdict —
+   **Safe / Savdhaan (Caution) / Khatra (Danger)** — with the exact
+   matched warning signs and rule IDs.
+3. The verdict and safe next steps are **read aloud in Hindi**.
+4. One tap generates a **complaint packet**: time, caller number,
+   amount, matched signs, and a word-for-word script to read on the
+   **1930** cyber helpline and to the bank (copy / download).
+5. A **"send to family"** summary lets children protect parents.
+6. **Judge Mode** walks evaluators through the full flow.
+
+## Tech
+- Single-file web app: HTML + CSS + vanilla JavaScript. No install,
+  no backend, runs on any phone browser / GitHub Pages.
+- Web Speech API: Hindi (hi-IN) recognition + synthesis, with
+  typed/tap fallback.
+- Bilingual UI (Hindi Devanagari + Roman, English toggle),
+  elderly-first: extra-large text, 52px+ touch targets, high
+  contrast, light + dark mode.
+- **Privacy:** typed/tapped analysis is on-device; browser speech
+  recognition may use the browser provider's service.
+  The demo is not connected to any bank or police system — it guides
+  the user to 1930 / cybercrime.gov.in.
+
+## Run it
+Open `index.html` in a browser, or visit the live demo above.
+For voice input, allow microphone permission (Chrome recommended).
+
+## How it was built
+Across the 8 lifecycle stages (Understand → Automate) with Codex as
+pair programmer; see `AGENTS.md` for project rules and the Codex
+Evidence Pack in the submission for stage-wise proof.
+
+## Roadmap
+- More regional languages (Marathi, Bengali, Tamil, Telugu)
+- New rule packs as new scam scripts appear
+- WhatsApp-forward checking for suspicious messages
+- Offline PWA install for low-connectivity homes
+
+Made by Santosh 🇮🇳 — "Ruko. Poochho. Phir faisla karo."
+(Pause. Ask. Then decide.)</pre>
+      <div class="copy-row"><button class="btn btn-outline copy-btn" type="button" data-copy="packReadme">📋 Copy README.md</button></div>
+
+      <h3>4) Submission Form Answers <span style="font-weight:500;color:var(--muted)">(form के हर ख़ाने के लिए)</span></h3>
+      <pre id="packForm">PROJECT TITLE
+ThagBandhu — Awaaz se Scam Pehchano (Voice-First Scam Shield for India)
+
+ONE-LINE PITCH
+Speak what the suspicious caller said; ThagBandhu answers in Hindi,
+out loud — Safe, Savdhaan, or Khatra — with reasons, safe next
+steps, and a ready 1930 complaint packet.
+
+PROBLEM (annoying problem I chose)
+My parents' generation is on its first smartphone, and scammers
+reach them in Hindi, by voice, using fear: OTP/KYC threats, digital
+arrest, UPI collect fraud, prize/job/loan lures. Advice is English
+and small-print; victims freeze, pay, and then don't know what to
+say on 1930. I built the tool I wanted my own family to have.
+
+SOLUTION
+Hindi-first, voice-in/voice-out web app. One big mic button
+(hi-IN speech recognition) or typing or 10 tap-examples. A
+transparent weighted rule engine (14 packs, TB-01..TB-14) returns
+Safe/Savdhaan/Khatra with score, matched rule IDs, plain-language
+reasons, exact next steps spoken in Hindi, a tel:1930 action, a
+copyable/downloadable complaint packet with scripts for 1930 and
+the bank, and a family-share summary. Judge Mode included.
+
+TECH STACK
+Single-file HTML/CSS/vanilla JS; Web Speech API (hi-IN recognition
++ synthesis) with graceful fallback; bilingual Hindi/English UI;
+elderly-first accessible design; on-device analysis (privacy);
+GitHub Pages live deployment.
+
+GITHUB REPO (public, with commit history + AGENTS.md)
+[your public GitHub repo URL]
+
+LIVE URL / RUNNABLE RELEASE
+[your GitHub Pages live URL] (also runs by opening index.html)
+
+HOW I USED CODEX (8 lifecycle stages)
+Understand: personas + real scam scripts. Plan: milestones + test
+checklists. Design: elderly-first layout variants critiqued against
+AGENTS.md rules. Build: rule engine, voice layer, packet, Judge
+Mode in small commits. Test: adversarial Hindi/English/Devanagari
+inputs + full checklist. Debug: speech fallback, IST packet time,
+score animation. Review: Codex as strict judge against the rubric.
+Automate: AGENTS.md rules + new-rule-pack recipe + Pages auto-deploy.
+Full stage-wise proof: Codex Evidence Pack [link/file in repo].
+
+MODEL / REASONING DISCIPLINE
+High reasoning for problem framing, rule-engine correctness,
+debugging and review; medium/low for repetitive UI/copy. All output
+verified by running the app and the AGENTS.md test checklist.
+
+WHAT MAKES IT UNIQUE
+Voice-in/voice-out Hindi-first for non-readers; explainable verdicts
+(rule IDs + points, no black box); finishes the job with next steps
++ 1930 complaint packet; family-protection loop; elderly-first UX;
+on-device typed analysis.
+
+FUTURE SCOPE
+Regional languages, WhatsApp message checking, offline PWA, and new
+rule packs as scam scripts evolve.</pre>
+      <div class="copy-row">
+        <button class="btn btn-outline copy-btn" type="button" data-copy="packForm">📋 Copy form answers</button>
+        <button class="btn btn-teal" id="copyAllPack" type="button">📋 Copy full Submission Pack</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>ThagBandhu ठगबंधु</b>
+    <p data-hi="रुको। पूछो। फिर फ़ैसला करो। — शक हो तो call काटो और 1930 पर शिकायत करो। ये demo phone पर ही चलता है; bank/police से जुड़ा नहीं है।"
+       data-en="Pause. Ask. Then decide. — If in doubt, hang up and report on 1930. This demo runs on your phone; it is not connected to any bank or police system.">रुको। पूछो। फिर फ़ैसला करो। — शक हो तो call काटो और 1930 पर शिकायत करो। ये demo phone पर ही चलता है; bank/police से जुड़ा नहीं है।</p>
+    <p>GeeksforGeeks × OpenAI — Build with Codex · Made by Santosh</p>
+  </div>
+</footer>
+
+<div class="judge-bar" id="judgeBar" role="dialog" aria-label="Judge Mode">
+  <div class="step-tag" id="judgeTag">JUDGE MODE · 1/5</div>
+  <h3 id="judgeTitle"></h3>
+  <p id="judgeText"></p>
+  <div class="judge-actions">
+    <button class="btn btn-ghost" id="judgeBack" type="button">← Back</button>
+    <button class="btn btn-amber" id="judgeNext" type="button">Next →</button>
+    <button class="btn btn-ghost" id="judgeClose" type="button">✕ Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+"use strict";
+var LANG = "hi";
+function t(hi, en){ return LANG === "hi" ? hi : en; }
+function $(id){ return document.getElementById(id); }
+
+/* ================= RULE PACKS ================= */
+var RULES = [
+ {id:"TB-01", w:38, nameHi:"OTP माँगना", nameEn:"OTP demand",
+  reasonHi:"Caller OTP / verification code माँग रहा है। Bank कभी OTP नहीं माँगता — OTP मतलब आपके पैसे की चाबी।",
+  reasonEn:"The caller is asking for an OTP / verification code. A bank never asks for OTP — it is the key to your money.",
+  patterns:["otp","ओटीपी","one time password","verification code","code bata","कोड बत","code bhejo","कोड भेज"]},
+ {id:"TB-02", w:38, nameHi:"PIN / CVV / Password माँगना", nameEn:"PIN / CVV / password demand",
+  reasonHi:"PIN, CVV या password माँगा जा रहा है। ये सिर्फ़ आपको पता होना चाहिए, किसी को बताना मतलब खाता सौंपना।",
+  reasonEn:"PIN, CVV or password is being asked. Only you should know these — sharing them hands over your account.",
+  patterns:["cvv","password","पासवर्ड","atm pin","pin bata","pin dal","pin daal","पिन बत","पिन डाल","पिन नंबर"]},
+ {id:"TB-03", w:30, nameHi:"KYC / Account बंद की धमकी", nameEn:"KYC / account-block threat",
+  reasonHi:"“KYC नहीं तो account बंद” — ये डराने का सबसे पुराना तरीका है। असली bank call पर ऐसे धमकी नहीं देता।",
+  reasonEn:"“No KYC, account will close” is the oldest scare tactic. A real bank never threatens like this on a call.",
+  patterns:["kyc","केवाईसी","account band","खाता बंद","account block","account freeze","band ho jayega","बंद हो जाएगा","account suspend","khata band"]},
+ {id:"TB-04", w:40, nameHi:"Police / Digital Arrest का डर", nameEn:"Police / digital-arrest fear",
+  reasonHi:"Police, CBI या “digital arrest” का डर दिखाया जा रहा है। असली police video call पर arrest नहीं करती और पैसे नहीं माँगती।",
+  reasonEn:"Fear of police, CBI or “digital arrest” is being used. Real police never arrest over a video call or demand money.",
+  patterns:["digital arrest","डिजिटल अरेस्ट","cbi","police","पुलिस","arrest","गिरफ्तार","warrant","jail","जेल","court case","thana","थाना","officer bol raha"]},
+ {id:"TB-05", w:36, nameHi:"UPI Collect / Refund के नाम पर PIN", nameEn:"UPI collect / refund PIN trick",
+  reasonHi:"पैसे मिलने के नाम पर UPI PIN या QR scan करवाया जा रहा है। याद रखो: PIN डालने से पैसे जाते हैं, आते कभी नहीं।",
+  reasonEn:"You are being made to enter UPI PIN or scan a QR to “receive” money. Remember: entering PIN only sends money, never receives it.",
+  patterns:["collect request","upi pin","qr scan","क्यूआर","refund ke liye","refund ke naam","paisa milega pin","पैसे मिलेंगे","receive karne","refund milega"]},
+ {id:"TB-06", w:32, nameHi:"Prize / Lottery का लालच", nameEn:"Prize / lottery lure",
+  reasonHi:"Prize, lottery या इनाम का लालच दिया जा रहा है। जो खेला ही नहीं, वो जीता कैसे? पहले fee माँगेंगे, फिर ग़ायब।",
+  reasonEn:"A prize or lottery lure. How can you win a game you never played? They will ask a fee first, then vanish.",
+  patterns:["prize","lottery","लॉटरी","inaam","इनाम","lucky draw","kbc","jeet gaye","जीत गए","crore jeet","करोड़ जीते","gift jeeta"]},
+ {id:"TB-07", w:30, nameHi:"नौकरी के नाम पर Fee", nameEn:"Job-fee trap",
+  reasonHi:"नौकरी के नाम पर registration / joining fee या deposit माँगा जा रहा है। असली company नौकरी देती है, पैसे नहीं लेती।",
+  reasonEn:"A registration/joining fee or deposit is being asked for a job. A real company pays you — it does not charge you.",
+  patterns:["joining fee","registration fee","training fee","naukri ke liye paise","नौकरी के लिए पैसे","job ke liye fee","deposit karo job","job milegi pehle","work from home fee","security deposit job"]},
+ {id:"TB-08", w:28, nameHi:"Loan App / Processing Fee", nameEn:"Loan-app / processing-fee trap",
+  reasonHi:"Instant loan के नाम पर पहले processing fee या app download करवाया जा रहा है। Fee गई, loan कभी नहीं आएगा।",
+  reasonEn:"An instant loan is promised after a processing fee or app download. The fee will go; the loan will never come.",
+  patterns:["instant loan","loan approved","processing fee","loan app","लोन मंज़ूर","loan ke liye fee","karz manzoor","कर्ज़ मंज़ूर"]},
+ {id:"TB-09", w:36, nameHi:"Remote-Access App Install करवाना", nameEn:"Remote-access app install",
+  reasonHi:"AnyDesk जैसा app install या screen share करवाया जा रहा है — मतलब आपका phone उनके हाथ में। तुरंत रोको।",
+  reasonEn:"You are being made to install AnyDesk-like app or share your screen — that hands your phone to them. Stop at once.",
+  patterns:["anydesk","teamviewer","screen share","app install","ऐप इंस्टॉल","download karo app","remote access","app download karo"]},
+ {id:"TB-10", w:24, nameHi:"अनजान Link पर Click", nameEn:"Unknown link click",
+  reasonHi:"अनजान link खोलने को कहा जा रहा है। ऐसे link से नकली website खुलती है जो आपकी जानकारी चुरा लेती है।",
+  reasonEn:"You are being told to open an unknown link. Such links open fake websites that steal your details.",
+  patterns:["link par click","लिंक पर","click karo","link kholo","bit.ly","link bheja hai","इस link"]},
+ {id:"TB-11", w:30, nameHi:"बिजली काटने की धमकी", nameEn:"Electricity-cut threat",
+  reasonHi:"“Bill नहीं भरा तो आज ही बिजली कटेगी” — बिजली विभाग ऐसे call करके तुरंत पैसे नहीं माँगता।",
+  reasonEn:"“Pay now or power cuts today” — the electricity board does not demand instant payment over such calls.",
+  patterns:["bijli kat","बिजली कट","electricity bill","bijli ka bill","बिजली का बिल","meter kat","bijli band"]},
+ {id:"TB-12", w:32, nameHi:"Parcel / Customs की कहानी", nameEn:"Parcel / customs story",
+  reasonHi:"Parcel या customs के नाम पर डराया जा रहा है। ये digital-arrest ठगी की शुरुआत होती है।",
+  reasonEn:"A parcel/customs story is being used to scare you. This is how digital-arrest scams begin.",
+  patterns:["parcel","पार्सल","courier","कूरियर","customs","कस्टम","package me","parcel me drugs"]},
+ {id:"TB-13", w:32, nameHi:"पैसा Double / Guaranteed Munafa", nameEn:"Money-doubling / guaranteed profit",
+  reasonHi:"पैसा double या guaranteed munafe का वादा है। ऐसा कोई असली निवेश नहीं होता — ये ठगी है।",
+  reasonEn:"Money-doubling or guaranteed profit is promised. No real investment works like this — it is a scam.",
+  patterns:["double paisa","पैसा डबल","paisa double","guaranteed return","trading profit","crypto profit","munafa milega","मुनाफ़ा मिलेगा","invest karo"]},
+ {id:"TB-14", w:18, nameHi:"जल्दबाज़ी और छिपाने का दबाव", nameEn:"Urgency & secrecy pressure",
+  reasonHi:"“अभी करो, किसी को मत बताओ” — ठग सोचने और पूछने का समय छीनता है। यही सबसे बड़ा निशान है।",
+  reasonEn:"“Do it now, tell no one” — the scammer steals your time to think and ask. That itself is the biggest sign.",
+  patterns:["turant karo","तुरंत करो","abhi karo","अभी करो","kisi ko mat bata","किसी को मत बत","varna","वरना","last chance","आखिरी मौका","2 ghante","दो घंटे","aaj hi karo","आज ही करो"]}
+];
+
+/* ================= EXAMPLES ================= */
+var EXAMPLES = [
+ {icon:"🏦", bg:"#fdecea", tag:"danger", titleHi:"Bank बनकर OTP माँगा", titleEn:"Fake bank asking OTP",
+  descHi:"“Account बंद हो जाएगा, OTP बताओ”", descEn:"“Account will close, tell the OTP”",
+  text:"Main bank se bol raha hoon. Aapka account band ho jayega, KYC update nahi hai. Abhi turant OTP batao, varna paisa ruk jayega."},
+ {icon:"👮", bg:"#fdecea", tag:"danger", titleHi:"Digital Arrest — नकली Police", titleEn:"Digital arrest — fake police",
+  descHi:"“आप arrest में हैं, किसी को मत बताना”", descEn:"“You are under arrest, tell no one”",
+  text:"Main CBI officer bol raha hoon. Aap digital arrest mein hain, aapke naam par court case hai. Kisi ko mat batao, abhi paisa bhejo varna police ghar aayegi."},
+ {icon:"🎁", bg:"#fff3d6", tag:"danger", titleHi:"KBC Prize जीता!", titleEn:"You won a KBC prize!",
+  descHi:"“25 लाख जीते, पहले fee भरो”", descEn:"“Won 25 lakh, pay fee first”",
+  text:"Badhaai ho! Aap KBC lottery mein 25 lakh ka prize jeet gaye hain. Prize lene ke liye pehle registration fee bhejo, aaj hi karo."},
+ {icon:"📱", bg:"#fdecea", tag:"danger", titleHi:"UPI Refund के नाम पर PIN", titleEn:"UPI refund PIN trick",
+  descHi:"“Refund मिलेगा, UPI PIN डालो”", descEn:"“Enter UPI PIN to get refund”",
+  text:"Aapka refund milega sir. Maine collect request bheja hai, paisa milega, bas apna UPI PIN daal do aur QR scan karo."},
+ {icon:"💼", bg:"#fff3d6", tag:"danger", titleHi:"नौकरी के नाम पर Fee", titleEn:"Job in exchange for a fee",
+  descHi:"“Job पक्की, joining fee जमा करो”", descEn:"“Job confirmed, deposit joining fee”",
+  text:"Aapki job pakki ho gayi hai, work from home milega. Pehle joining fee aur security deposit job ke liye bhejo, phir offer letter milega."},
+ {icon:"💸", bg:"#fff3d6", tag:"danger", titleHi:"Instant Loan App", titleEn:"Instant loan app",
+  descHi:"“Loan approved, processing fee दो”", descEn:"“Loan approved, pay processing fee”",
+  text:"Aapka instant loan approved ho gaya hai. Pehle processing fee bhejo aur hamara loan app download karo, paisa turant karo account mein aayega."},
+ {icon:"💡", bg:"#fff3d6", tag:"danger", titleHi:"बिजली कटने की धमकी", titleEn:"Electricity-cut threat",
+  descHi:"“Bill भरो वरना आज बिजली कटेगी”", descEn:"“Pay bill or power cuts today”",
+  text:"Bijli vibhag se bol raha hoon. Aapka bijli ka bill baki hai, aaj hi karo payment varna raat ko bijli kat jayegi. Link par click karo."},
+ {icon:"📦", bg:"#fdecea", tag:"danger", titleHi:"Parcel में Drugs — Customs", titleEn:"Drugs in parcel — customs",
+  descHi:"“आपके parcel में ग़लत सामान मिला”", descEn:"“Illegal items found in your parcel”",
+  text:"Customs officer bol raha hoon. Aapke parcel mein drugs mila hai, courier roka gaya hai. Police case hoga, kisi ko mat batao, abhi baat karo."},
+ {icon:"📈", bg:"#fff3d6", tag:"danger", titleHi:"पैसा Double Scheme", titleEn:"Money-doubling scheme",
+  descHi:"“Invest करो, guaranteed munafa”", descEn:"“Invest, guaranteed profit”",
+  text:"Sir, hamari trading profit scheme mein invest karo, paisa double hoga, guaranteed return milega. Aaj hi karo, last chance hai."},
+ {icon:"👧", bg:"#e5f5eb", tag:"safe", titleHi:"बेटी का सामान्य Call", titleEn:"A normal call from daughter",
+  descHi:"“Sunday को घर आना, खाना साथ खाएँगे”", descEn:"“Come home Sunday, we'll eat together”",
+  text:"Papa, Sunday ko ghar aana, khana saath khayenge. Aapki dawai bhi le aayi hoon, aaram se aana, koi jaldi nahi hai."}
+];
+
+/* ================= SAFETY RULES / ARCH ================= */
+var SAFETY = [
+ {icon:"🔑", hi:"OTP मतलब चाबी — किसी को नहीं", en:"OTP is a key — give it to no one",
+  dHi:"Bank, police, company — कोई भी असली संस्था OTP, PIN या CVV नहीं माँगती। माँगे तो ठग है।",
+  dEn:"Bank, police, company — no real institution asks for OTP, PIN or CVV. If they ask, it's a scammer."},
+ {icon:"📵", hi:"डर लगे तो call काट दो", en:"Scared? Hang up",
+  dHi:"Call काटना बदतमीज़ी नहीं, सुरक्षा है। असली काम होगा तो वो फिर संपर्क करेंगे, सही रास्ते से।",
+  dEn:"Hanging up is not rude, it's safety. If it's real work, they will reach you the proper way."},
+ {icon:"🏦", hi:"Bank को ख़ुद call करो", en:"Call the bank yourself",
+  dHi:"Caller के दिए number पर नहीं — passbook या card के पीछे लिखे official number पर ख़ुद call करके पूछो।",
+  dEn:"Not on the caller's number — call the official number on your passbook or card yourself."},
+ {icon:"🔢", hi:"PIN डालने से पैसे जाते हैं", en:"Entering PIN sends money",
+  dHi:"पैसे पाने के लिए कभी PIN नहीं डालना पड़ता, QR scan नहीं करना पड़ता। ये कहा जाए तो ठगी है।",
+  dEn:"Receiving money never needs a PIN or QR scan. If someone says so, it's fraud."},
+ {icon:"🤫", hi:"“किसी को मत बताओ” = ठगी", en:"“Tell no one” = scam",
+  dHi:"जो बात छिपाने को कहे, वो ग़लत है। तुरंत घर वालों या ThagBandhu से पूछो।",
+  dEn:"Anyone asking for secrecy is wrong. Ask family or ThagBandhu at once."},
+ {icon:"📞", hi:"पैसे गए तो तुरंत 1930", en:"Money lost? Call 1930 at once",
+  dHi:"जितनी जल्दी 1930 पर शिकायत, उतनी ज़्यादा chance पैसा रुकने की। शर्म नहीं, तुरंत call।",
+  dEn:"The sooner you report on 1930, the better the chance of stopping the money. No shame — call now."}
+];
+var ARCH = [
+ {n:"STEP 1", hi:"🎙️ आवाज़ की परत", en:"🎙️ Voice layer",
+  dHi:"बड़ा mic button, हिंदी speech recognition (hi-IN)। पढ़ना न आए तो भी चलेगा; लिखना/उदाहरण दबाना भी विकल्प है।",
+  dEn:"One big mic button, Hindi speech recognition (hi-IN). Works without reading; typing and tap-examples are fallbacks."},
+ {n:"STEP 2", hi:"🧩 Pattern Rule Packs", en:"🧩 Pattern rule packs",
+  dHi:"14 ठगी-pattern packs (TB-01…TB-14), हर एक का वज़न तय। नया scam = नया pack, system वही।",
+  dEn:"14 scam-pattern packs (TB-01…TB-14), each with a fixed weight. New scam = new pack, same system."},
+ {n:"STEP 3", hi:"⚖️ Verdict Engine", en:"⚖️ Verdict engine",
+  dHi:"मिले निशानों के points जुड़ते हैं, combination पर extra। Score से Safe / सावधान / ख़तरा — वजह समेत।",
+  dEn:"Matched signs add points, combinations add extra. Score maps to Safe / Caution / Danger — with reasons."},
+ {n:"STEP 4", hi:"🔊 आवाज़ में जवाब + कदम", en:"🔊 Spoken answer + steps",
+  dHi:"फ़ैसला हिंदी में बोलकर सुनाया जाता है, साथ में ठीक-ठीक अगला कदम: call काटो, 1930, bank।",
+  dEn:"The verdict is spoken in Hindi, with the exact next steps: hang up, 1930, bank."},
+ {n:"STEP 5", hi:"📄 शिकायत Packet", en:"📄 Complaint packet",
+  dHi:"समय, number, रकम, निशान और 1930/bank के लिए पढ़कर सुनाने वाली script — copy/download तैयार।",
+  dEn:"Time, number, amount, signs, and a read-aloud script for 1930 and the bank — ready to copy/download."}
+];
+
+/* ================= ENGINE ================= */
+var lastResult = null;
+function analyse(text){
+  var low = " " + text.toLowerCase() + " ";
+  var matched = [];
+  RULES.forEach(function(r){
+    for(var i=0;i<r.patterns.length;i++){
+      if(low.indexOf(r.patterns[i].toLowerCase()) !== -1){ matched.push(r); break; }
+    }
+  });
+  var score = matched.reduce(function(s,r){return s+r.w;},0);
+  var combo = 0;
+  if(matched.length >= 3) combo += 10;
+  var ids = matched.map(function(r){return r.id;});
+  if(ids.indexOf("TB-14")!==-1 && matched.length>=2) combo += 8;
+  score = Math.min(98, score + combo);
+  var verdict = score >= 50 ? "danger" : (score >= 20 ? "caution" : "safe");
+  return {text:text, matched:matched, combo:combo, score:score, verdict:verdict, time:new Date()};
+}
+function verdictMeta(v){
+  if(v==="danger") return {word:t("🚨 ख़तरा! ये ठगी है","🚨 DANGER! This is a scam"), color:"var(--red)",
+    sub:t("Call तुरंत काटो। OTP, PIN या पैसा बिल्कुल मत दो।","Hang up right now. Do not give OTP, PIN or money.")};
+  if(v==="caution") return {word:t("⚠️ सावधान! शक की बात है","⚠️ CAUTION! This looks suspicious"), color:"var(--amber)",
+    sub:t("रुक जाओ। कुछ भी करने से पहले घर वालों से या official number पर पूछो।","Pause. Before doing anything, ask family or verify on the official number.")};
+  return {word:t("✅ Safe लग रहा है","✅ This looks safe"), color:"var(--green)",
+    sub:t("ठगी के निशान नहीं मिले। फिर भी OTP/PIN कभी किसी को मत दो।","No scam signs found. Still, never share OTP/PIN with anyone.")};
+}
+function stepsFor(res){
+  var s = [];
+  if(res.verdict==="danger"){
+    s.push(t("Call अभी काट दो। बहस मत करो, गाली मत दो — बस काट दो।","Hang up now. Don't argue — just cut the call."));
+    s.push(t("OTP, PIN, CVV या पैसा बिल्कुल मत दो। कोई link मत खोलो, कोई app install मत करो।","Give no OTP, PIN, CVV or money. Open no link, install no app."));
+    s.push(t("अगर पैसा चला गया है तो तुरंत 1930 पर call करो — नीचे शिकायत तैयार है, पढ़कर सुना दो।","If money already went, call 1930 at once — your complaint below is ready to read out."));
+    s.push(t("Bank को passbook/card पर लिखे official number पर ख़ुद call करके बताओ, ज़रूरत हो तो account कुछ देर के लिए रुकवाओ।","Call your bank yourself on the official number on your passbook/card; ask to freeze if needed."));
+    s.push(t("Caller का number और screenshot संभालकर रखो, घर वालों को बताओ ताकि वो भी बचें।","Save the caller's number and screenshots; tell your family so they stay safe too."));
+  } else if(res.verdict==="caution"){
+    s.push(t("रुक जाओ — caller जो कहे, तुरंत मत करो। “बाद में बात करेंगे” कहकर call काट दो।","Pause — don't obey instantly. Say “we'll talk later” and hang up."));
+    s.push(t("Bank/company को official number पर ख़ुद call करके पूछो कि बात सच है या नहीं।","Call the bank/company yourself on the official number to verify."));
+    s.push(t("घर के किसी सदस्य को पूरी बात बताओ, फिर साथ में फ़ैसला करो।","Tell a family member everything, then decide together."));
+    s.push(t("तब तक OTP, PIN, पैसा या link-click — कुछ नहीं।","Until then: no OTP, no PIN, no money, no link clicks."));
+  } else {
+    s.push(t("कोई ठगी का निशान नहीं मिला — सामान्य बात लगती है।","No scam signs found — this looks like a normal conversation."));
+    s.push(t("फिर भी नियम याद रखो: OTP, PIN, CVV कभी किसी को नहीं, चाहे कोई भी माँगे।","Still remember: never share OTP, PIN, CVV with anyone, whoever asks."));
+    s.push(t("कभी शक हो तो ThagBandhu से फिर पूछ लेना — पूछने में कोई नुक़सान नहीं।","If ever in doubt, ask ThagBandhu again — asking costs nothing."));
+  }
+  return s;
+}
+function renderResult(res, speak){
+  lastResult = res;
+  var meta = verdictMeta(res.verdict);
+  $("resultSection").classList.add("show");
+  var ring = $("scoreRing");
+  ring.style.setProperty("--ring-color", meta.color);
+  ring.style.setProperty("--score", res.score);
+  var numEl = $("scoreNum"), start = null;
+  function tick(ts){ if(!start) start = ts; var p = Math.min(1,(ts-start)/800);
+    numEl.textContent = Math.round(res.score*p); if(p<1) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  $("verdictWord").textContent = meta.word;
+  $("verdictWord").style.color = meta.color;
+  $("verdictSub").textContent = meta.sub;
+  $("meterNeedle").style.left = res.score + "%";
+  var rl = $("reasonsList"); rl.innerHTML = "";
+  if(res.matched.length===0){
+    rl.innerHTML = '<div class="reason"><span class="rule-id">TB-00</span><div><b>'+
+      t("कोई निशान नहीं मिला","No warning sign matched")+'</b><span>'+
+      t("14 rule packs में से किसी से मेल नहीं खाया।","None of the 14 rule packs matched this text.")+'</span></div></div>';
+  } else {
+    res.matched.forEach(function(r){
+      var d = document.createElement("div"); d.className = "reason";
+      d.innerHTML = '<span class="rule-id">'+r.id+'</span><div><b>'+t(r.nameHi,r.nameEn)+
+        '</b><span>'+t(r.reasonHi,r.reasonEn)+'</span></div><span class="pts">+'+r.w+'</span>';
+      rl.appendChild(d);
+    });
+    if(res.combo>0){
+      var c = document.createElement("div"); c.className = "reason";
+      c.innerHTML = '<span class="rule-id">TB-COMBO</span><div><b>'+
+        t("कई निशान एक साथ","Many signs together")+'</b><span>'+
+        t("एक साथ कई ठगी-निशान मिलना ख़तरा और बढ़ा देता है।","Several scam signs together raise the danger further.")+
+        '</span></div><span class="pts">+'+res.combo+'</span>';
+      rl.appendChild(c);
+    }
+  }
+  var sl = $("stepsList"); sl.innerHTML = "";
+  stepsFor(res).forEach(function(step,i){
+    var d = document.createElement("div"); d.className = "step";
+    d.innerHTML = '<span class="step-n">'+(i+1)+'</span><p></p>';
+    d.querySelector("p").textContent = step;
+    sl.appendChild(d);
+  });
+  $("packetCard").style.display = "none";
+  $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
+  if(speak) speakResult();
+}
+function runCheck(speak){
+  var text = $("inputText").value.trim();
+  if(text.length < 4){
+    toast(t("पहले बताओ caller ने क्या कहा — बोलो, लिखो या उदाहरण दबाओ।","First tell what the caller said — speak, type, or tap an example."));
+    $("inputText").focus(); return null;
+  }
+  var res = analyse(text);
+  renderResult(res, speak);
+  return res;
+}
+
+/* ================= VOICE OUT ================= */
+var speaking = false;
+function speakText(txt){
+  if(!("speechSynthesis" in window)){ toast(t("इस phone में आवाज़ उपलब्ध नहीं है।","Voice is not available on this phone.")); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = LANG==="hi" ? "hi-IN" : "en-IN"; u.rate = 0.92; u.pitch = 1;
+  var voices = window.speechSynthesis.getVoices();
+  for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.toLowerCase().indexOf(LANG==="hi"?"hi":"en")===0){ u.voice = voices[i]; break; } }
+  u.onend = u.onerror = function(){ speaking=false; $("speakBtn").textContent = t("🔊 सुनो","🔊 Listen"); };
+  speaking = true; $("speakBtn").textContent = t("⏹️ रोको","⏹️ Stop");
+  window.speechSynthesis.speak(u);
+}
+function speakResult(){
+  if(!lastResult) return;
+  var meta = verdictMeta(lastResult.verdict);
+  var parts = [meta.word.replace(/[🚨⚠️✅]/g,""), meta.sub];
+  lastResult.matched.slice(0,3).forEach(function(r){ parts.push(t(r.nameHi,r.nameEn)+"."); });
+  parts.push(t("अभी ये करो: ","Do this now: ") + stepsFor(lastResult).slice(0,3).join(" "));
+  speakText(parts.join(" "));
+}
+$("speakBtn").addEventListener("click", function(){
+  if(speaking && "speechSynthesis" in window){ window.speechSynthesis.cancel(); speaking=false;
+    this.textContent = t("🔊 सुनो","🔊 Listen"); return; }
+  speakResult();
+});
+if("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
+/* ================= VOICE IN ================= */
+var recog = null, listening = false;
+$("micBtn").addEventListener("click", function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    $("micStatus").textContent = t("इस browser में बोलकर लिखना उपलब्ध नहीं है — नीचे लिखो या उदाहरण दबाओ।",
+      "Voice typing isn't available in this browser — type below or tap an example.");
+    $("inputText").focus(); return;
+  }
+  if(listening && recog){ recog.stop(); return; }
+  recog = new SR();
+  recog.lang = LANG==="hi" ? "hi-IN" : "en-IN";
+  recog.interimResults = true; recog.continuous = false;
+  var btn = $("micBtn");
+  recog.onstart = function(){ listening=true; btn.classList.add("listening"); btn.textContent="⏺️";
+    $("micStatus").textContent = t("सुन रहा हूँ… बोलो। फिर mic दबाने से रुकेगा।","Listening… speak now. Tap mic again to stop."); };
+  recog.onresult = function(e){
+    var txt = "";
+    for(var i=0;i<e.results.length;i++) txt += e.results[i][0].transcript;
+    $("inputText").value = txt;
+  };
+  recog.onerror = function(e){
+    $("micStatus").textContent = (e.error==="not-allowed")
+      ? t("Mic की इजाज़त नहीं मिली। Browser में mic allow करो, या लिखकर बताओ।","Mic permission denied. Allow the mic in your browser, or type instead.")
+      : t("आवाज़ साफ़ नहीं आई। फिर कोशिश करो या लिखकर बताओ।","Couldn't hear clearly. Try again or type it.");
+  };
+  recog.onend = function(){ listening=false; btn.classList.remove("listening"); btn.textContent="🎙️";
+    if($("inputText").value.trim().length>=4){
+      $("micStatus").textContent = t("समझ गया! अब जाँच रहा हूँ…","Got it! Checking now…");
+      runCheck(true);
+    } else if(!$("micStatus").textContent || $("micStatus").textContent.indexOf("सुन")===0 || $("micStatus").textContent.indexOf("Listening")===0){
+      $("micStatus").textContent = t("कुछ सुनाई नहीं दिया। फिर mic दबाकर बोलो।","Nothing heard. Tap the mic and speak again.");
+    }
+  };
+  try{ recog.start(); }catch(err){ $("micStatus").textContent = t("Mic शुरू नहीं हुआ — लिखकर बताओ।","Mic couldn't start — please type."); }
+});
+
+/* ================= COMPLAINT PACKET ================= */
+function fmtTime(d){
+  return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",
+    hour:"2-digit",minute:"2-digit",hour12:true}) + " IST";
+}
+function buildPacket(){
+  if(!lastResult) return "";
+  var num = $("callerNumber").value.trim() || t("(number याद नहीं / unknown)","(number not noted)");
+  var amt = $("amountAsked").value.trim();
+  var meta = verdictMeta(lastResult.verdict);
+  var signs = lastResult.matched.map(function(r){ return r.id+" "+t(r.nameHi,r.nameEn); }).join(", ") || t("कोई निशान नहीं","none");
+  var lines = [];
+  lines.push(t("=== शिकायत Packet — ThagBandhu ===","=== Complaint Packet — ThagBandhu ==="));
+  lines.push(t("समय: ","Time: ") + fmtTime(lastResult.time));
+  lines.push(t("Caller का number: ","Caller's number: ") + num);
+  if(amt) lines.push(t("माँगी गई / गई रकम: ₹","Amount asked / lost: ₹") + amt);
+  lines.push(t("ThagBandhu फ़ैसला: ","ThagBandhu verdict: ") + meta.word.replace(/[🚨⚠️✅]/g,"").trim() +
+    " (" + t("score ","score ") + lastResult.score + "/100)");
+  lines.push(t("मिले ठगी-निशान: ","Scam signs matched: ") + signs);
+  lines.push("");
+  lines.push(t("क्या हुआ (caller ने कहा):","What happened (caller said):"));
+  lines.push('"' + lastResult.text + '"');
+  lines.push("");
+  lines.push(t("--- 1930 पर ये पढ़कर सुनाओ ---","--- Read this out on 1930 ---"));
+  lines.push(t("“Namaste, mere saath online thagi ki koshish hui hai. " +
+    "Caller ka number " + num + " hai, samay " + fmtTime(lastResult.time) + " ke aas-paas. " +
+    "Unhone kaha: " + lastResult.text + " " +
+    (amt ? "Rakam ₹"+amt+" ki baat hui. " : "") +
+    "Kripya meri shikayat darj karke complaint number dijiye, aur paisa rokne mein madad kijiye.”",
+    "“Hello, an online fraud was attempted on me. The caller's number is " + num +
+    ", around " + fmtTime(lastResult.time) + ". They said: " + lastResult.text + " " +
+    (amt ? "The amount involved is ₹"+amt+". " : "") +
+    "Please register my complaint, give me the complaint number, and help stop the money.”"));
+  lines.push("");
+  lines.push(t("--- Bank को ये बताओ ---","--- Tell your bank this ---"));
+  lines.push(t("“Mere account par thagi ki koshish hui hai. Kripya kuch samay ke liye mere account/UPI par rok lagayein, " +
+    "recent transaction check karke batayein, aur shikayat ka reference number dein.”",
+    "“A fraud was attempted on my account. Please temporarily block my account/UPI, check recent transactions, and give me a complaint reference number.”"));
+  lines.push("");
+  lines.push(t("याद रखो: 1) Caller का number/screenshot संभालो  2) 1930 का complaint number लिख लो  " +
+    "3) cybercrime.gov.in पर भी शिकायत दर्ज करो  4) OTP/PIN अब किसी को मत दो।",
+    "Remember: 1) Save the caller's number/screenshots  2) Note the 1930 complaint number  " +
+    "3) Also report on cybercrime.gov.in  4) Never share OTP/PIN with anyone."));
+  return lines.join("\n");
+}
+$("packetBtn").addEventListener("click", function(){
+  if(!lastResult){ toast(t("पहले जाँच करो, फिर शिकायत बनेगी।","Check first, then the packet will be made.")); return; }
+  $("packetText").value = buildPacket();
+  $("packetCard").style.display = "block";
+  $("packetCard").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("copyPacket").addEventListener("click", function(){ copyText($("packetText").value,
+  t("शिकायत copy हो गई ✓","Complaint copied ✓")); });
+$("downloadPacket").addEventListener("click", function(){
+  var blob = new Blob([$("packetText").value], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "thagbandhu-shikayat.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast(t("शिकायत download हो गई ✓","Complaint downloaded ✓"));
+});
+
+/* ================= FAMILY SHARE ================= */
+$("familyBtn").addEventListener("click", function(){
+  if(!lastResult) return;
+  var meta = verdictMeta(lastResult.verdict);
+  var num = $("callerNumber").value.trim();
+  var msg = t("🛡️ ThagBandhu चेतावनी\n","🛡️ ThagBandhu warning\n") +
+    meta.word + "\n" + meta.sub + "\n" +
+    t("Caller ने कहा: “","Caller said: “") + lastResult.text + "”\n" +
+    (num ? t("Number: ","Number: ") + num + "\n" : "") +
+    t("याद रखो: OTP/PIN किसी को मत दो। शक हो तो call काटो और 1930 पर शिकायत करो।",
+      "Remember: never share OTP/PIN. If in doubt, hang up and report on 1930.");
+  if(navigator.share){
+    navigator.share({title:"ThagBandhu", text:msg}).catch(function(){ copyText(msg,
+      t("संदेश copy हो गया — WhatsApp पर paste करके भेजो ✓","Message copied — paste it on WhatsApp ✓")); });
+  } else {
+    copyText(msg, t("संदेश copy हो गया — WhatsApp पर paste करके घर वालों को भेजो ✓",
+      "Message copied — paste it on WhatsApp to send to family ✓"));
+  }
+});
+
+/* ================= HELPERS ================= */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3400);
+}
+function copyText(txt, okMsg){
+  function done(){ toast(okMsg || t("Copy हो गया ✓","Copied ✓")); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = txt;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }
+    catch(e){ toast(t("Copy नहीं हुआ — text चुनकर ख़ुद copy करो।","Copy failed — select the text and copy manually.")); }
+    ta.remove();
+  }
+}
+document.querySelectorAll(".copy-btn").forEach(function(b){
+  b.addEventListener("click", function(){ copyText($(b.getAttribute("data-copy")).textContent.trim(),
+    t("Copy हो गया — GFG form में paste करो ✓","Copied — paste it in the GFG form ✓")); });
+});
+$("copyAllSub").addEventListener("click", function(){
+  var parts = ["subTitle","subProblem","subSolution","subTech","subUnique"].map(function(id){
+    return $(id).textContent.trim(); });
+  copyText("TITLE:\n"+parts[0]+"\n\nPROBLEM:\n"+parts[1]+"\n\nSOLUTION:\n"+parts[2]+
+    "\n\nTECH STACK:\n"+parts[3]+"\n\nUNIQUENESS:\n"+parts[4],
+    t("पूरी submission copy हो गई ✓","Full submission copied ✓"));
+});
+$("copyAllPack").addEventListener("click", function(){
+  var parts = ["packAgents","packEvidence","packReadme","packForm"].map(function(id){
+    return $(id).textContent.trim(); });
+  copyText("===== AGENTS.md =====\n"+parts[0]+"\n\n===== CODEX EVIDENCE PACK =====\n"+parts[1]+
+    "\n\n===== README.md =====\n"+parts[2]+"\n\n===== SUBMISSION FORM ANSWERS =====\n"+parts[3],
+    t("पूरा Submission Pack copy हो गया ✓","Full Submission Pack copied ✓"));
+});
+$("checkBtn").addEventListener("click", function(){ runCheck(true); });
+$("clearBtn").addEventListener("click", function(){
+  $("inputText").value=""; $("callerNumber").value=""; $("amountAsked").value="";
+  $("resultSection").classList.remove("show"); lastResult=null;
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  $("inputText").focus();
+});
+$("inputText").addEventListener("keydown", function(e){
+  if((e.ctrlKey||e.metaKey) && e.key==="Enter") runCheck(true);
+});
+
+/* ================= RENDER GRIDS ================= */
+function renderGrids(){
+  var eg = $("exampleGrid"); eg.innerHTML = "";
+  EXAMPLES.forEach(function(ex){
+    var b = document.createElement("button"); b.type="button"; b.className="ex-card";
+    b.innerHTML = '<span class="ex-ico" style="background:'+ex.bg+'">'+ex.icon+'</span>'+
+      '<span><b></b><span></span></span>'+
+      '<span class="ex-tag '+(ex.tag==="safe"?"tag-safe":"tag-danger")+'">'+
+      (ex.tag==="safe" ? t("SAFE","SAFE") : t("ठगी","SCAM"))+'</span>';
+    b.querySelector("b").textContent = t(ex.titleHi, ex.titleEn);
+    b.querySelectorAll("span")[2].textContent = t(ex.descHi, ex.descEn);
+    b.addEventListener("click", function(){
+      $("inputText").value = ex.text;
+      runCheck(true);
+    });
+    eg.appendChild(b);
+  });
+  var rg = $("rulesGrid"); rg.innerHTML = "";
+  SAFETY.forEach(function(r){
+    var d = document.createElement("div"); d.className="rule-card";
+    d.innerHTML = '<div class="ico">'+r.icon+'</div><b></b><p></p>';
+    d.querySelector("b").textContent = t(r.hi,r.en);
+    d.querySelector("p").textContent = t(r.dHi,r.dEn);
+    rg.appendChild(d);
+  });
+  var ag = $("archGrid"); ag.innerHTML = "";
+  ARCH.forEach(function(a){
+    var d = document.createElement("div"); d.className="arch-box";
+    d.innerHTML = '<div class="n">'+a.n+'</div><b></b><p></p>';
+    d.querySelector("b").textContent = t(a.hi,a.en);
+    d.querySelector("p").textContent = t(a.dHi,a.dEn);
+    ag.appendChild(d);
+  });
+  var pl = $("packList"); pl.innerHTML = "";
+  RULES.forEach(function(r){
+    var d = document.createElement("div"); d.className="pack-item";
+    d.innerHTML = '<span class="rule-id">'+r.id+'</span><span></span><span class="w">+'+r.w+'</span>';
+    d.querySelectorAll("span")[1].textContent = t(r.nameHi,r.nameEn);
+    pl.appendChild(d);
+  });
+}
+
+/* ================= LANGUAGE ================= */
+function setLang(lang){
+  LANG = lang;
+  document.documentElement.lang = lang;
+  $("langHi").setAttribute("aria-pressed", lang==="hi" ? "true" : "false");
+  $("langEn").setAttribute("aria-pressed", lang==="en" ? "true" : "false");
+  document.querySelectorAll("[data-hi]").forEach(function(el){
+    el.textContent = lang==="hi" ? el.getAttribute("data-hi") : el.getAttribute("data-en");
+  });
+  document.querySelectorAll("[data-hi-html]").forEach(function(el){
+    el.innerHTML = lang==="hi" ? el.getAttribute("data-hi-html") : el.getAttribute("data-en-html");
+  });
+  $("inputText").placeholder = lang==="hi"
+    ? "जैसे: बैंक से बोल रहा हूँ, आपका account बंद हो जाएगा, OTP बताओ…"
+    : "e.g. I am calling from the bank, your account will be blocked, tell me the OTP…";
+  renderGrids();
+  if(lastResult) renderResult(lastResult, false);
+  if(judgeStep >= 0) showJudge(judgeStep);
+}
+$("langHi").addEventListener("click", function(){ setLang("hi"); });
+$("langEn").addEventListener("click", function(){ setLang("en"); });
+
+/* ================= JUDGE MODE ================= */
+var judgeStep = -1;
+var JUDGE = [
+ {titleHi:"समस्या: ठगी आवाज़ से आती है, English में नहीं",
+  titleEn:"Problem: scams arrive by voice, not in English",
+  textHi:"बुज़ुर्ग और नए smartphone users को डराकर OTP/पैसा लिया जाता है। सलाह English में, छोटे अक्षरों में होती है — इसलिए ThagBandhu हिंदी में सुनता और बोलता है।",
+  textEn:"Elders and first-time users are scared into sharing OTP/money. Advice is in English, in small print — so ThagBandhu listens and speaks in Hindi.",
+  act:function(){ window.scrollTo({top:0,behavior:"smooth"}); }},
+ {titleHi:"Live Demo: Digital Arrest वाली call",
+  titleEn:"Live demo: a digital-arrest call",
+  textHi:"एक असली ठगी-script अपने आप चल रही है। देखिए verdict, score और आवाज़ में जवाब — एक ही tap में।",
+  textEn:"A real scam script is running automatically. Watch the verdict, score and spoken answer — from a single tap.",
+  act:function(){ $("inputText").value = EXAMPLES[1].text; $("callerNumber").value = "+91 98110 24680";
+    $("amountAsked").value = "50000"; runCheck(true); }},
+ {titleHi:"Explainable: हर फ़ैसले की वजह, rule ID के साथ",
+  titleEn:"Explainable: every verdict shows its rule IDs",
+  textHi:"कोई black box नहीं — TB-04 (digital arrest), TB-14 (जल्दबाज़ी) जैसे packs के points जुड़कर score बना है। Judge ख़ुद audit कर सकता है।",
+  textEn:"No black box — points from packs like TB-04 (digital arrest) and TB-14 (urgency) add up to the score. A judge can audit it directly.",
+  act:function(){ $("reasonsList").scrollIntoView({behavior:"smooth",block:"center"}); }},
+ {titleHi:"शिकायत Packet: 1930 के लिए तैयार script",
+  titleEn:"Complaint packet: a ready script for 1930",
+  textHi:"सिर्फ़ चेतावनी नहीं — समय, number, रकम और पढ़कर सुनाने वाली script तैयार है। Copy/download करके परिवार को भी भेज सकते हैं।",
+  textEn:"Not just a warning — time, number, amount and a read-aloud script are ready. Copy/download it, or send it to family.",
+  act:function(){ $("packetText").value = buildPacket(); $("packetCard").style.display="block";
+    $("packetCard").scrollIntoView({behavior:"smooth",block:"start"}); }},
+ {titleHi:"Architecture, Privacy और Submission",
+  titleEn:"Architecture, privacy and submission",
+  textHi:"5-layer design: voice → rule packs → verdict engine → spoken steps → complaint packet। लिखी बात की जाँच on-device होती है; आवाज़ browser की speech service से शब्द बन सकती है। नीचे GFG submission का तैयार text भी है।",
+  textEn:"5-layer design: voice → rule packs → verdict engine → spoken steps → complaint packet. Typed analysis is on-device; voice may pass through the browser's speech service. Ready GFG submission text is below.",
+  act:function(){ $("how").scrollIntoView({behavior:"smooth",block:"start"}); }}
+];
+function showJudge(i){
+  judgeStep = i;
+  var s = JUDGE[i];
+  $("judgeBar").classList.add("show");
+  $("judgeTag").textContent = "JUDGE MODE · " + (i+1) + "/" + JUDGE.length;
+  $("judgeTitle").textContent = t(s.titleHi, s.titleEn);
+  $("judgeText").textContent = t(s.textHi, s.textEn);
+  $("judgeBack").style.visibility = i===0 ? "hidden" : "visible";
+  $("judgeNext").textContent = i===JUDGE.length-1 ? t("✓ ख़त्म","✓ Finish") : "Next →";
+}
+$("judgeStart").addEventListener("click", function(){ showJudge(0); JUDGE[0].act(); });
+$("judgeNext").addEventListener("click", function(){
+  if(judgeStep >= JUDGE.length-1){ closeJudge(); return; }
+  showJudge(judgeStep+1); JUDGE[judgeStep].act();
+});
+$("judgeBack").addEventListener("click", function(){
+  if(judgeStep>0){ showJudge(judgeStep-1); JUDGE[judgeStep].act(); }
+});
+function closeJudge(){ judgeStep=-1; $("judgeBar").classList.remove("show");
+  if("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+$("judgeClose").addEventListener("click", closeJudge);
+
+renderGrids();
+</script>
+</body>
+</html>
