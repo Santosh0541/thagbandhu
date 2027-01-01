@@ -2,6 +2,16 @@
 
 Hindi-first, voice-first scam shield for elderly and first-time smartphone users in India, built for GeeksforGeeks Build with Codex (OpenAI).
 
+## Live Demo
+
+**Live:** https://santosh0541.github.io/thagbandhu/
+
+What you will see:
+
+- Home screen with a big mic button — tap it and speak in Hindi what the caller said
+- Tap the Digital Arrest example to see the verdict: Khatra (danger), score 66/100, with plain-language reasons and safe next steps
+- A ready complaint packet with a script to read out when calling the 1930 cyber helpline
+
 ## Problem
 Scam callers pressure elderly users with OTP requests, fake bank/police threats, prize lures and UPI collect requests. Victims often do not know, in the moment, whether a call is dangerous or what safe step to take next.
 
